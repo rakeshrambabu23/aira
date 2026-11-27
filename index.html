@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aria – AI receptionist for Telugu and Hindi businesses</title>
+<meta name="description" content="An AI virtual receptionist that answers your business calls in Telugu and Hindi, around the clock.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600&family=Anek+Telugu:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head><body>
+<header class="nav" id="nav"><div class="wrap in">
+<a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
+<nav class="links"><a href="#home">Home</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#contact">Contact</a></nav>
+<div class="row"><a class="btn" href="login.html">Client Login</a><a class="btn dark" href="login.html">Get Started</a></div>
+<button class="menu" aria-label="Menu" onclick="nav.classList.toggle('open')"><i data-lucide="menu"></i></button>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hgrid">
+<div>
+<h1><span><em>Your business</em></span><span><em>never misses</em></span><span><em>a call again.</em></span></h1>
+<p class="tel te fade">మీ కాల్ ఏదీ మిస్ కాదు.</p>
+<p class="lead fade">Meet your AI-powered virtual receptionist. Answer incoming calls, assist customers, and deliver a smarter calling experience in Telugu and Hindi.</p>
+<div class="row fade"><a class="btn glow" href="auth/signup.html">Get Started</a><a class="btn" href="auth/login.html">Client Login</a></div>
+</div>
+<div class="stage" aria-label="Animated sample call">
+<div class="phone"><div class="screen">
+<div class="pane" id="ring"><div><div class="av">DR</div><small>Incoming call</small><h4>Dr. Reddy's Clinic</h4></div>
+<div class="acts"><b><i data-lucide="phone-off"></i></b><b><i data-lucide="phone"></i></b></div></div>
+<div class="pane off" id="call"><div class="top"><span>Aria is answering</span><span id="t">00:00</span></div>
+<i class="orb lg" id="ob"><b></b><b></b><b></b></i><div class="wave" id="wave"></div><div class="tr" id="tr"></div></div>
+</div></div>
+<div class="chip a" id="c1"><i></i>Telugu detected</div>
+<div class="chip b" id="c2"><i></i>Summary saved to history</div>
+</div></div></section>
+
+<section class="s-st"><div class="wrap">
+<p class="statement" id="st">Every unanswered call is a customer who calls your competitor next. Aria picks up in Telugu and Hindi, answers from your own details, and keeps a record of everything.</p>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="head rv"><h2 class="big">A front desk that never clocks out.</h2><p>Set it up once. Your receptionist greets callers, answers questions and keeps a record of every call.</p></div>
+<div class="tiles">
+<div class="tile rv"><div class="vis"><div class="dots" id="dots"></div></div><h3>24/7 call answering</h3><p>Calls are picked up on the first ring, including nights, Sundays and festival days.</p></div>
+<div class="tile rv"><div class="vis"><div class="seg" id="seg"><button data-l="te" class="on">Telugu</button><button data-l="hi">Hindi</button><button data-l="both">Both</button></div><div class="say" id="say"></div></div><h3>Telugu and Hindi support</h3><p>Callers speak in their own language and hear replies in the same one. Tap a language to hear the greeting.</p></div>
+<div class="tile rv"><div class="vis"><div class="mini">Do you have parking?</div><div class="mini g">Yes, free parking behind the building.</div><div class="mini" style="align-self:flex-start"><span class="ty"><b></b><b></b><b></b></span></div></div><h3>Intelligent AI conversations</h3><p>It understands what the caller is asking and answers in context, not from a fixed menu.</p></div>
+<div class="tile rv"><div class="vis"><div class="mini"><b>Hours</b> · Mon–Sat, 9 AM – 7 PM</div><div class="mini"><b>Address</b> · Main Road, Visakhapatnam</div><div class="mini"><b>FAQ</b> · 12 answers added</div></div><h3>Business-specific responses</h3><p>Your services, timings, address and FAQs go in once, and every answer comes from them.</p></div>
+<div class="tile rv"><div class="vis"><div class="rowx"><span>+91 98••• ••412</span><span>Answered · 1:42</span></div><div class="rowx"><span>+91 99••• ••081</span><span>Answered · 0:58</span></div><div class="rowx"><span>+91 90••• ••637</span><span>Answered · 2:10</span></div></div><h3>Call history and transcripts</h3><p>Open any call to read the conversation and a short summary. Sample data shown.</p></div>
+<div class="tile rv"><div class="vis"><button class="sw" role="switch" aria-checked="true" id="sw"><i></i><span id="swl">Receptionist active</span></button><div class="mini">Name · Asha<br>Greeting · Namaste, how can I help?</div></div><h3>Simple client dashboard</h3><p>Change the greeting, update your hours and switch the receptionist on or off in a few clicks.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap">
+<div class="head rv"><h2 class="big">Live in three steps.</h2><p>We approve every business personally, so your receptionist is set up the right way.</p></div>
+<div class="steps">
+<div class="step rv"><b>1</b><div><h3>Register your business</h3><p>Fill in a short form with your business details, category and the language your customers speak.</p></div></div>
+<div class="step rv"><b>2</b><div><h3>Get approved by admin</h3><p>Our team reviews your application and sends you a personal access code.</p></div></div>
+<div class="step rv"><b>3</b><div><h3>Activate your AI receptionist</h3><p>Log in with your code, add your FAQs and opening hours, then switch it on.</p></div></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<p class="ind rv">Built for <u>clinics</u>, <u>salons</u>, <u>hotels</u>, <u>real estate</u>, <u>coaching institutes</u>, <u>garages</u>, <u>showrooms</u>, <u>restaurants</u> and every business that runs on phone calls.</p>
+</div></section>
+
+<section class="s-ben"><div class="wrap">
+<div class="head rv"><h2 class="big">Why businesses switch it on.</h2></div>
+<div class="ben">
+<div class="rv"><i data-lucide="trending-up"></i><h3>Fewer missed calls</h3><p>Every call gets answered, so fewer enquiries slip away to the next business on the list.</p></div>
+<div class="rv"><i data-lucide="smile"></i><h3>Consistent customer support</h3><p>The same polite, accurate answers whoever calls and whenever they call.</p></div>
+<div class="rv"><i data-lucide="users"></i><h3>More time for your team</h3><p>Staff look after the customers in front of them instead of every ringing phone.</p></div>
+<div class="rv"><i data-lucide="file-text"></i><h3>A record of every call</h3><p>Read transcripts and summaries to follow up with the right people at the right time.</p></div>
+</div></div></section>
+
+<section class="s-faq"><div class="wrap fq">
+<div class="rv"><h2 class="big">Questions, answered.</h2></div>
+<div class="rv">
+<details><summary>Does the receptionist really answer phone calls today?</summary><p>The dashboard and settings are ready. Live phone calls start once your phone number is connected by our team, and we tell you clearly when that is done.</p></details>
+<details><summary>Which languages are supported?</summary><p>Telugu and Hindi. You can choose one or both when you register.</p></details>
+<details><summary>Why do I need approval?</summary><p>We review each business and then send a personal access code, so every receptionist is set up properly.</p></details>
+<details><summary>Can I change what the receptionist says?</summary><p>Yes. Edit the greeting, business details, hours and FAQs any time from your dashboard.</p></details>
+<details><summary>Who can see my call records?</summary><p>Only you. Each business sees its own calls and nobody else's.</p></details>
+</div></div></section>
+
+<section id="contact"><div class="wrap"><div class="final rv">
+<h2>Ready to answer every call?</h2>
+<p>Register your business today. We will review your application and share your access code once approved.</p>
+<div class="row"><a class="btn" href="auth/signup.html">Get Started</a><a class="btn dark" href="auth/login.html">Client Login</a></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a><p style="color:var(--mute);margin-top:14px;max-width:34ch;font-size:15px">AI virtual receptionist for businesses in Telugu and Hindi.</p></div>
+<div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#how">How It Works</a></li><li><a href="auth/signup.html">Get Started</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="#home">About</a></li><li><a href="#contact">Contact</a></li><li><a href="auth/login.html">Client Login</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul></div>
+</div>
+<div class="cp"><span>© 2026 Aria. All rights reserved.</span><span>Made in Andhra Pradesh</span></div>
+</div><div class="word" aria-hidden="true">Aria</div></footer>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+lucide.createIcons();
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* hero call */
+const wv=$('#wave');for(let i=0;i<34;i++){const b=document.createElement('b');b.style.setProperty('--h',(20+Math.abs(Math.sin(i*.6))*80)+'%');b.style.setProperty('--d',i*45+'ms');wv.appendChild(b)}
+const J='\u200c',lines=[['c','మీ క్లినిక్ ఈరోజు ఎప్పటి వరకు తెరిచి ఉంటుంది?','How late is the clinic open today?','te'],['r','నమస్తే! ఈరోజు సాయంత్రం 7 గంటల వరకు. అపాయింట్'+J+'మెంట్ బుక్ చేయమంటారా?','Open until 7 PM. Shall I book an appointment?','te'],['c','हाँ, कल सुबह का समय चाहिए।','Yes, I need a slot tomorrow morning.','hi'],['r','ठीक है, कल सुबह 10 बजे का स्लॉट नोट कर लिया है।','Done, tomorrow 10 AM is noted.','hi']];
+let sec=0,timer;
+async function run(){for(;;){
+ $('#ring').classList.remove('off');$('#call').classList.add('off');$('#tr').innerHTML='';$('#c1').classList.remove('on');$('#c2').classList.remove('on');$('#t').textContent='00:00';
+ await sleep(2600);$('#ring').classList.add('off');$('#call').classList.remove('off');sec=0;clearInterval(timer);timer=setInterval(()=>{sec++;$('#t').textContent='00:'+String(sec).padStart(2,'0')},1000);
+ await sleep(700);
+ for(const [w,t,g,l] of lines){$('#ob').classList.toggle('speak',w==='r');const d=document.createElement('div');d.className='bub '+w+' '+l;d.innerHTML=t+'<em>'+g+'</em>';$('#tr').appendChild(d);if(w==='c'&&l==='te')$('#c1').classList.add('on');await sleep(2300)}
+ $('#ob').classList.remove('speak');$('#c2').classList.add('on');await sleep(3600);clearInterval(timer)}}
+run();
+/* tiles */
+const dots=$('#dots');for(let i=0;i<24;i++){const b=document.createElement('b');b.style.setProperty('--d',(i*.13)+'s');dots.appendChild(b)}
+const hello={te:'<span class="te">నమస్తే! నేను మీకు ఎలా సహాయం చేయగలను?</span>',hi:'<span class="hi">नमस्ते! मैं आपकी कैसे मदद कर सकती हूँ?</span>'};hello.both=hello.te+'<br>'+hello.hi;
+const say=$('#say');say.innerHTML=hello.te;
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');say.innerHTML=hello[b.dataset.l]});
+const sw=$('#sw');sw.onclick=()=>{const on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',on);$('#swl').textContent=on?'Receptionist active':'Receptionist inactive'};
+/* scroll statement */
+const st=$('#st');st.innerHTML=st.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
+const ws=[...st.children];function sc(){const r=st.getBoundingClientRect(),vh=innerHeight,p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));ws.forEach((w,i)=>w.classList.toggle('on',i/ws.length<p))}
+addEventListener('scroll',sc,{passive:true});sc();
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+</script>
+</body></html>

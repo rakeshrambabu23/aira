@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin – Aria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/dash.css"></head><body>
+<div class="app"><aside class="side"><a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
+<div class="role">Admin</div><nav id="nav"></nav><div class="me"><span id="who"></span><br><button class="lo" id="out">Log out</button></div></aside>
+<main class="main" id="main"><p class="sub">Loading…</p></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="dash.js"></script>
+<script>
+let CL=[],FL='all';
+async function setStatus(id,status){
+ const row=CL.find(c=>c.id===id),patch={status,updated_at:new Date().toISOString()};
+ if(status==='approved'){const {data:p}=await sb.from('profiles').select('id').ilike('email',row.email).maybeSingle();
+  if(!p)throw new Error('No login account for '+row.email+'. The client must create an account first.');patch.profile_id=p.id}
+ const {error}=await sb.from('clients').update(patch).eq('id',id);if(error)throw error}
+const PAGES={
+ overview:{label:'Overview',fn:async()=>{
+  const {data:c,error}=await sb.from('clients').select('status');if(error)throw error;
+  const {count}=await sb.from('call_logs').select('id',{count:'exact',head:true}),n=s=>c.filter(x=>x.status===s).length;
+  return `<h1>Overview</h1><p class="sub">The whole platform at a glance.</p><div class="cards">${stat(n('pending'),'Pending applications')}${stat(n('approved'),'Approved businesses')}${stat(n('suspended')+n('rejected'),'Suspended or rejected')}${stat(count||0,'Total calls')}</div>
+  <div class="box"><h3>How approval works</h3><p class="sub" style="margin:0">Open <b>Businesses</b>, approve a pending application, then copy its access code and send it to the client. They log in with email, password and that code.</p></div>`}},
+ clients:{label:'Businesses',fn:async()=>{
+  const {data,error}=await sb.from('clients').select('*').order('created_at',{ascending:false});if(error)throw error;CL=data;
+  const rows=data.filter(c=>FL==='all'||c.status===FL),act=(id,s,l,k)=>`<button class="sm ${k||''}" data-act="${s}" data-id="${id}">${l}</button>`;
+  return `<h1>Businesses</h1><p class="sub">Review applications, approve, and assign receptionist numbers.</p>
+  <div class="tabs2">${['all','pending','approved','rejected','suspended'].map(s=>`<button data-f="${s}" class="${FL===s?'on':''}">${s} (${s==='all'?data.length:data.filter(c=>c.status===s).length})</button>`).join('')}</div>
+  ${rows.length?`<div class="box"><table><thead><tr><th>Business</th><th>Contact</th><th>Status</th><th>Access code</th><th>Actions</th></tr></thead><tbody>${rows.map(c=>`<tr>
+  <td><b>${esc(c.business_name)}</b><small>${esc(c.category)} · ${fmt(c.created_at)}</small></td>
+  <td>${esc(c.contact_person)}<small>${esc(c.email)}</small><small>${esc(c.phone)}</small></td><td>${tag(c.status)}</td>
+  <td>${esc(c.reg_id)} <button class="sm" data-copy="${esc(c.reg_id)}">Copy</button></td>
+  <td>${c.status==='pending'?act(c.id,'approved','Approve','ok')+act(c.id,'rejected','Reject','no'):''}${c.status==='approved'?act(c.id,'suspended','Suspend','no')+`<br><input data-ph="${c.id}" placeholder="Receptionist number" value="${esc(c.receptionist_phone||'')}"><button class="sm" data-act="phone" data-id="${c.id}">Save</button>`:''}${c.status==='rejected'?act(c.id,'approved','Approve','ok'):''}${c.status==='suspended'?act(c.id,'approved','Reactivate','ok'):''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="box empty">Nothing here.</div>'}`}},
+ calls:{label:'All calls',fn:async()=>{
+  const {data,error}=await sb.from('call_logs').select('*,clients(business_name)').order('created_at',{ascending:false}).limit(100);if(error)throw error;
+  return `<h1>All calls</h1><p class="sub">Latest 100 calls across all businesses. Click a row for the transcript.</p>`+callsTable(data,true)}}
+};
+document.addEventListener('click',async e=>{
+ const f=e.target.closest('[data-f]');if(f){FL=f.dataset.f;return refresh()}
+ const cp=e.target.closest('[data-copy]');if(cp){navigator.clipboard.writeText(cp.dataset.copy);return toast('Access code copied')}
+ const b=e.target.closest('[data-act]');if(!b)return;
+ try{if(b.dataset.act==='phone'){const v=document.querySelector(`[data-ph="${b.dataset.id}"]`).value.trim()||null;
+   const {error}=await sb.from('clients').update({receptionist_phone:v}).eq('id',b.dataset.id);if(error)throw error;toast('Number saved')}
+  else{await setStatus(b.dataset.id,b.dataset.act);toast('Updated');refresh()}}catch(err){toast(err.message,true)}});
+start({role:'admin',PAGES});
+</script></body></html>

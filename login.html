@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sign in – Aria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+body{min-height:100vh;display:flex;flex-direction:column}
+.auth{flex:1;display:flex;align-items:center;padding:110px 0 56px;position:relative;overflow:hidden}
+.auth::before,.auth::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(120px);opacity:.4}
+.auth::before{width:480px;height:480px;background:var(--cyan);left:-160px;bottom:-120px}
+.auth::after{width:520px;height:520px;background:var(--violet);right:-160px;top:-120px}
+.split{display:grid;grid-template-columns:1fr 440px;gap:72px;align-items:center;width:100%}
+.side h2{font-size:clamp(34px,4.4vw,56px);line-height:1.05;max-width:13ch}
+.side .te{display:block;margin:16px 0 0;font:700 clamp(20px,2.2vw,28px)/1.4 'Anek Telugu',sans-serif;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.side .lede{color:var(--mute);max-width:44ch;margin:18px 0 28px;font-size:17px}
+.pts{padding:0;display:grid;gap:14px;margin-bottom:34px}
+.pts li{list-style:none;display:flex;gap:14px;align-items:flex-start;font-size:15.5px;color:#2a3350;line-height:1.5}
+.pts li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;margin-top:1px;background:var(--g) ;-webkit-mask:none;position:relative}
+.pts li{position:relative}
+.pts li::after{content:"";position:absolute;left:8px;top:6px;width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.demo{display:grid;gap:10px;max-width:380px;background:var(--ink);border-radius:24px;padding:18px;color:#fff;box-shadow:var(--sh)}
+.demo small{color:#9fb0c8;font-size:12px;display:flex;align-items:center;gap:8px}
+.demo small i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.demo .b{padding:9px 13px;border-radius:15px;font-size:14px;line-height:1.45;max-width:90%}
+.demo .c{background:rgba(255,255,255,.12);justify-self:start}
+.demo .r{background:var(--g);justify-self:end}
+footer.mf{padding:22px 0;margin:0;background:var(--ink);overflow:visible}
+footer.mf::before{display:none}
+footer.mf .in2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:13.5px;color:#9fb0c8}
+footer.mf .logo{color:#fff;font-size:18px}footer.mf .orb{width:24px;height:24px;--bl:4px}
+footer.mf nav{display:flex;gap:22px}footer.mf a:hover{color:var(--cyan)}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:40px}.card{margin:0 auto}.side{order:2}.auth{padding-top:96px}.side h2{max-width:none}}
+.card{width:100%;max-width:440px;background:var(--white);border-radius:32px;box-shadow:var(--sh);padding:34px 32px 30px}
+.card .top0{text-align:center;margin-bottom:22px}
+.card .orb{width:56px;height:56px;--bl:9px;margin-bottom:14px}
+.card h1{font-size:30px;margin-bottom:6px}
+.card .sub{color:var(--mute);font-size:15px;line-height:1.5}
+.tabs{display:flex;background:#EEF2FB;border-radius:99px;padding:4px;margin:0 0 22px}
+.tabs button{flex:1;border:0;background:none;padding:10px 6px;border-radius:99px;font:600 13.5px Inter;color:var(--mute);cursor:pointer;transition:.25s}
+.tabs button.on{background:var(--ink);color:#fff}
+form{display:none;gap:14px}form.on{display:grid;animation:pop .35s ease both}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#2a3350}
+input{font:500 15px Inter;padding:13px 16px;border-radius:14px;border:1.5px solid #E1E6F2;background:#F9FAFD;color:var(--ink);width:100%;transition:.2s}
+input:focus{outline:0;border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(128,103,255,.14)}
+.pw{position:relative}.pw button{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);font:600 12px Inter;cursor:pointer;padding:6px}
+.card .btn{justify-content:center;width:100%;margin-top:4px;padding:15px}
+.card .btn[disabled]{opacity:.6;cursor:wait}
+.msg{display:none;font-size:14px;border-radius:12px;padding:11px 14px;margin-top:16px;line-height:1.45}
+.msg.err{display:block;background:rgba(255,100,124,.12);color:#b3243d}
+.msg.ok{display:block;background:rgba(32,201,151,.14);color:#0d7a5b}
+.hint{font-size:12.5px;color:var(--mute);font-weight:400}
+.back{display:block;text-align:center;margin-top:20px;color:var(--mute);font-size:14px}.back:hover{color:var(--violet)}
+</style></head><body>
+<header class="nav"><div class="wrap in">
+<a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
+<div class="row"><a class="btn" href="index.html">Back to home</a></div>
+</div></header>
+
+<main class="auth"><div class="wrap split">
+<aside class="side">
+<h2>Your business never misses a call.</h2>
+<span class="te">మీ కాల్ ఏదీ మిస్ కాదు.</span>
+<p class="lede">Login to manage your AI receptionist, or register your business to get started.</p>
+<ul class="pts">
+<li>Answers calls in Telugu and Hindi, day and night</li>
+<li>Replies from your own hours, address and FAQs</li>
+<li>Saves every call with a transcript and short summary</li>
+<li>Every business is approved personally by our team</li>
+</ul>
+<div class="demo" aria-hidden="true">
+<small><i></i>Aria is answering</small>
+<div class="b c te">మీ క్లినిక్ ఈరోజు ఎప్పటి వరకు తెరిచి ఉంటుంది?</div>
+<div class="b r te">నమస్తే! ఈరోజు సాయంత్రం 7 గంటల వరకు.</div>
+</div>
+</aside>
+<div class="card">
+<div class="top0"><i class="orb"><b></b><b></b><b></b></i>
+<h1 id="ttl">Create your account</h1><p class="sub" id="sub">Register your business. We review it and send your access code.</p></div>
+
+<div class="tabs" id="tabs" role="tablist"></div>
+
+<div id="forms"></div>
+
+<div class="msg" id="msg" role="status"></div>
+<a class="back" href="index.html">← Back to website</a>
+</div></div></main>
+
+<footer class="mf"><div class="wrap in2">
+<a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
+<nav><a href="index.html#features">Features</a><a href="index.html#how">How It Works</a><a href="index.html#contact">Contact</a></nav>
+<span>© 2026 Aria. All rights reserved.</span>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const sb=SUPABASE_URL?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+/* 2. All three forms are described here and built by JS. Add or remove a field in one place. */
+const FORMS={
+ signup:{tab:'Create account',title:'Create your account',sub:'Register your business. We review it and send your access code.',btn:'Create account',cls:'glow',fields:[
+  {n:'company',l:'Company name',a:'organization',p:"Dr. Reddy's Clinic"},
+  {n:'email',l:'Email',t:'email',a:'email',p:'you@company.com'},
+  {n:'phone',l:'Phone number',t:'tel',a:'tel',p:'+91 98765 43210'},
+  {n:'password',l:'Password',t:'password',a:'new-password',p:'At least 8 characters',min:8}]},
+ login:{tab:'Login',title:'Welcome back',sub:'Login with your email, password and access code.',btn:'Login',cls:'glow',fields:[
+  {n:'email',l:'Email',t:'email',a:'email',p:'you@company.com'},
+  {n:'password',l:'Password',t:'password',a:'current-password',p:'Your password'},
+  {n:'code',l:'Access code',a:'off',p:'REG-XXXXXXXX',hint:'Sent to you by our team after approval.',code:1}]},
+ admin:{tab:'Admin',title:'Admin login',sub:'For the Aria team only.',btn:'Admin login',cls:'dark',fields:[
+  {n:'email',l:'Admin email',t:'email',a:'email'},
+  {n:'password',l:'Password',t:'password',a:'current-password'}]}
+};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const field=f=>{const inp=`<input name="${f.n}" type="${f.t||'text'}" required autocomplete="${f.a||'off'}"${f.p?` placeholder="${esc(f.p)}"`:''}${f.min?` minlength="${f.min}"`:''}${f.code?' style="text-transform:uppercase;letter-spacing:.06em"':''}>`;
+ const body=f.t==='password'?`<span class="pw">${inp}<button type="button" data-eye>Show</button></span>`:inp;
+ return `<label>${f.l}${body}${f.hint?`<span class="hint">${f.hint}</span>`:''}</label>`};
+$('#tabs').innerHTML=Object.entries(FORMS).map(([k,f])=>`<button data-t="${k}" role="tab">${f.tab}</button>`).join('');
+$('#forms').innerHTML=Object.entries(FORMS).map(([k,f])=>`<form id="${k}" novalidate>${f.fields.map(field).join('')}<button class="btn ${f.cls}" type="submit">${f.btn}</button></form>`).join('');
+
+const copy=Object.fromEntries(Object.entries(FORMS).map(([k,f])=>[k,[f.title,f.sub]]));
+function tab(t){if(!copy[t])t='signup';$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('form').forEach(f=>f.classList.toggle('on',f.id===t));$('#ttl').textContent=copy[t][0];$('#sub').textContent=copy[t][1];msg('');history.replaceState(null,'','#'+t)}
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+tab(location.hash.slice(1)||'signup');
+$$('[data-eye]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'});
+function msg(t,k='err'){const m=$('#msg');m.textContent=t;m.className='msg'+(t?' '+k:'')}
+async function guard(form,fn){form.addEventListener('submit',async e=>{e.preventDefault();msg('');
+ if(!form.checkValidity()){form.reportValidity();return}
+ if(!sb){msg('Supabase is not connected yet. Add your project URL and anon key in auth/config.js.');return}
+ const btn=form.querySelector('.btn');btn.disabled=true;
+ try{await fn(Object.fromEntries(new FormData(form)))}catch(err){msg(err.message||'Something went wrong. Please try again.')}
+ btn.disabled=false})}
+
+/* Create account: auth user + pending application (status is forced to 'pending' by RLS) */
+guard($('#signup'),async v=>{
+ const {error:e1}=await sb.auth.signUp({email:v.email.trim(),password:v.password});if(e1)throw e1;
+ const {error:e2}=await sb.from('clients').insert({business_name:v.company.trim(),contact_person:v.company.trim(),email:v.email.trim(),phone:v.phone.trim(),category:'General',preferred_language:'both'});
+ if(e2)throw new Error(e2.code==='23505'?'This email is already registered.':e2.message);
+ msg('Account created. We will review your business and send your access code once approved.','ok');$('#signup').reset()});
+
+/* Client login: email + password + access code (reg_id) */
+guard($('#login'),async v=>{
+ const {error}=await sb.auth.signInWithPassword({email:v.email.trim(),password:v.password});
+ if(error)throw new Error('Wrong email or password.');
+ const {data}=await sb.from('clients').select('reg_id,status').maybeSingle();
+ if(!data||data.reg_id!==v.code.trim().toUpperCase()){await sb.auth.signOut();throw new Error(data?'Access code is not correct.':'Your account is not approved yet. We will send your access code after review.')}
+ location.href='../client/dashboard.html'});
+
+/* Admin login: email + password, role checked from profiles table */
+guard($('#admin'),async v=>{
+ const {data:u,error}=await sb.auth.signInWithPassword({email:v.email.trim(),password:v.password});
+ if(error)throw new Error('Wrong email or password.');
+ const {data:p}=await sb.from('profiles').select('role').eq('id',u.user.id).maybeSingle();
+ if(!p||p.role!=='admin'){await sb.auth.signOut();throw new Error('This account does not have admin access.')}
+ location.href='../admin/dashboard.html'});
+</script>
+</body></html>

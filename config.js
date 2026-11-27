@@ -1,0 +1,3 @@
+/* Supabase > Project Settings > API. Paste both values (the anon key is safe to be public). */
+const SUPABASE_URL = 'https://zomjnpsjkuwcmkihfgih.supabase.co';       // e.g. https://abcdxyz.supabase.co
+const SUPABASE_ANON_KEY = 'sb_publishable_yNvrXjU8yhAy26MeV28Jtw_wufLOYw2';  // long key that starts with eyJ...

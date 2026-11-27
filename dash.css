@@ -1,0 +1,47 @@
+/* Shared dashboard styles (admin + client). Needs app.css for colours, fonts, .btn, .orb */
+body{background:var(--bg)}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{background:var(--ink);color:#fff;padding:22px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side .logo{color:#fff;padding:4px 10px 4px}
+.side .role{margin:0 10px 22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.side nav{display:grid;gap:4px}
+.side nav a{padding:11px 14px;border-radius:12px;color:#9fb0c8;font-weight:500;font-size:15px}
+.side nav a:hover,.side nav a.on{background:rgba(255,255,255,.1);color:#fff}
+.side .me{margin-top:auto;padding:10px;font-size:13px;color:#9fb0c8;word-break:break-all}
+.side .lo{margin-top:10px;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:600 13px Inter;cursor:pointer}
+.main{padding:36px clamp(18px,4vw,48px) 70px;min-width:0}
+.main h1{font-size:30px;margin-bottom:6px}.main h3{font-size:18px;margin:18px 0 8px}
+.sub{color:var(--mute);margin-bottom:24px;font-size:15.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:#fff;border-radius:20px;padding:20px;box-shadow:var(--sh)}
+.stat b{display:block;font:700 34px 'Bricolage Grotesque';letter-spacing:-.03em}.stat span{color:var(--mute);font-size:13.5px}
+.box{background:#fff;border-radius:22px;box-shadow:var(--sh);padding:22px;margin-bottom:20px;overflow-x:auto}
+.empty{color:var(--mute);text-align:center;padding:40px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:0 12px 10px}
+td{padding:12px;border-top:1px solid #EDF0F7;vertical-align:top}
+tr.clk{cursor:pointer}tr.clk:hover td{background:#F6F8FD}
+td small{display:block;color:var(--mute)}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;text-transform:capitalize;background:#EDF0F7;color:#46516a}
+.tag.pending,.tag.missed{background:#FFF3D6;color:#8a5a00}
+.tag.approved,.tag.answered{background:rgba(32,201,151,.16);color:#0d7a5b}
+.tag.rejected,.tag.failed{background:rgba(255,100,124,.16);color:#b3243d}
+.tabs2{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs2 button{border:0;background:#fff;border-radius:99px;padding:8px 16px;font:600 13px Inter;color:var(--mute);cursor:pointer;box-shadow:var(--sh);text-transform:capitalize}
+.tabs2 button.on{background:var(--ink);color:#fff}
+.sm{border:0;border-radius:10px;padding:7px 12px;font:600 12.5px Inter;cursor:pointer;background:#EDF0F7;color:var(--ink);margin:2px 4px 2px 0}
+.sm.ok{background:var(--ok);color:#fff}.sm.no{background:var(--err);color:#fff}
+.fm{display:grid;gap:16px;max-width:680px}
+.fm label{display:grid;gap:6px;font-size:13px;font-weight:600;color:#2a3350}
+.fm input,.fm textarea,.fm select,td input{font:500 15px Inter;padding:12px 15px;border-radius:14px;border:1.5px solid #E1E6F2;background:#F9FAFD;color:var(--ink);width:100%}
+td input{padding:7px 10px;font-size:13px;border-radius:10px;min-width:140px}
+.fm textarea{min-height:100px;resize:vertical}
+.fm input:focus,.fm textarea:focus,.fm select:focus{outline:0;border-color:var(--violet);background:#fff}
+.fm .hint{font-weight:400;color:var(--mute);font-size:12.5px}
+.fm .chk{display:flex;align-items:center;gap:10px}.fm .chk input{width:20px;height:20px}
+dialog{border:0;border-radius:24px;padding:28px;max-width:560px;width:calc(100% - 32px);box-shadow:0 40px 80px -20px rgba(11,16,32,.5)}
+dialog::backdrop{background:rgba(11,16,32,.5)}
+dialog pre{white-space:pre-wrap;font:14px/1.6 Inter,'Anek Telugu',sans-serif;background:#F6F8FD;border-radius:14px;padding:14px;max-height:280px;overflow:auto;margin-bottom:18px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:99;box-shadow:var(--sh)}
+.toast.bad{background:#b3243d}
+@media(max-width:800px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.side nav{display:flex;flex-wrap:wrap}.side .me{margin-top:14px}}
