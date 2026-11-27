@@ -54,8 +54,8 @@ input:focus{outline:0;border-color:var(--violet);background:#fff;box-shadow:0 0 
 .back{display:block;text-align:center;margin-top:20px;color:var(--mute);font-size:14px}.back:hover{color:var(--violet)}
 </style></head><body>
 <header class="nav"><div class="wrap in">
-<a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
-<div class="row"><a class="btn" href="index.html">Back to home</a></div>
+<a class="logo" href="../index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
+<div class="row"><a class="btn" href="../index.html">Back to home</a></div>
 </div></header>
 
 <main class="auth"><div class="wrap split">
@@ -84,12 +84,12 @@ input:focus{outline:0;border-color:var(--violet);background:#fff;box-shadow:0 0 
 <div id="forms"></div>
 
 <div class="msg" id="msg" role="status"></div>
-<a class="back" href="index.html">← Back to website</a>
+<a class="back" href="../index.html">← Back to website</a>
 </div></div></main>
 
 <footer class="mf"><div class="wrap in2">
-<a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
-<nav><a href="index.html#features">Features</a><a href="index.html#how">How It Works</a><a href="index.html#contact">Contact</a></nav>
+<a class="logo" href="../index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
+<nav><a href="../index.html#features">Features</a><a href="../index.html#how">How It Works</a><a href="../index.html#contact">Contact</a></nav>
 <span>© 2026 Aria. All rights reserved.</span>
 </div></footer>
 
@@ -145,16 +145,16 @@ guard($('#signup'),async v=>{
 guard($('#login'),async v=>{
  const {error}=await sb.auth.signInWithPassword({email:v.email.trim(),password:v.password});
  if(error)throw new Error('Wrong email or password.');
- const {data}=await sb.from('clients').select('reg_id,status').maybeSingle();
+ const {data,error:ce}=await sb.from('clients').select('reg_id,status').maybeSingle();if(ce){await sb.auth.signOut();throw ce}
  if(!data||data.reg_id!==v.code.trim().toUpperCase()){await sb.auth.signOut();throw new Error(data?'Access code is not correct.':'Your account is not approved yet. We will send your access code after review.')}
- location.href='../client/dashboard.html'});
+ location.href='client.html'});
 
 /* Admin login: email + password, role checked from profiles table */
 guard($('#admin'),async v=>{
  const {data:u,error}=await sb.auth.signInWithPassword({email:v.email.trim(),password:v.password});
  if(error)throw new Error('Wrong email or password.');
- const {data:p}=await sb.from('profiles').select('role').eq('id',u.user.id).maybeSingle();
+ const {data:p,error:pe}=await sb.from('profiles').select('role').eq('id',u.user.id).maybeSingle();if(pe){await sb.auth.signOut();throw pe}
  if(!p||p.role!=='admin'){await sb.auth.signOut();throw new Error('This account does not have admin access.')}
- location.href='../admin/dashboard.html'});
+ location.href='admin.html'});
 </script>
 </body></html>
