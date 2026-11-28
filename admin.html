@@ -2,10 +2,10 @@
 <title>Admin – Aria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="dash.css"></head><body>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/dash.css"></head><body>
 <div class="app"><aside class="side"><a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
 <div class="role">Admin</div><nav id="nav"></nav><div class="me"><span id="who"></span><br><button class="lo" id="out">Log out</button></div></aside>
-<main class="main" id="main"><p class="sub">Loading…</p></main></div>
+<main class="main" id="main"><div class="sk t"></div><div class="sk"></div><div class="sk"></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script><script src="dash.js"></script>
 <script>
@@ -30,7 +30,7 @@ const PAGES={
   <td><b>${esc(c.business_name)}</b><small>${esc(c.category)} · ${fmt(c.created_at)}</small></td>
   <td>${esc(c.contact_person)}<small>${esc(c.email)}</small><small>${esc(c.phone)}</small></td><td>${tag(c.status)}</td>
   <td>${esc(c.reg_id)} <button class="sm" data-copy="${esc(c.reg_id)}">Copy</button></td>
-  <td>${c.status==='pending'?act(c.id,'approved','Approve','ok')+act(c.id,'rejected','Reject','no'):''}${c.status==='approved'?act(c.id,'suspended','Suspend','no')+`<br><input data-ph="${c.id}" placeholder="Receptionist number" value="${esc(c.receptionist_phone||'')}"><button class="sm" data-act="phone" data-id="${c.id}">Save</button>`:''}${c.status==='rejected'?act(c.id,'approved','Approve','ok'):''}${c.status==='suspended'?act(c.id,'approved','Reactivate','ok'):''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="box empty">Nothing here.</div>'}`}},
+  <td>${c.status==='pending'?act(c.id,'approved','Approve','ok')+act(c.id,'rejected','Reject','no'):''}${c.status==='approved'?act(c.id,'suspended','Suspend','no')+`<br><input data-ph="${c.id}" placeholder="Receptionist number" value="${esc(c.receptionist_phone||'')}"><button class="sm" data-act="phone" data-id="${c.id}">Save</button>`:''}${c.status==='rejected'?act(c.id,'approved','Approve','ok'):''}${c.status==='suspended'?act(c.id,'approved','Reactivate','ok'):''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="box empty"><b>Nothing here yet</b>Applications with this status will show up in this list.</div>'}`}},
  calls:{label:'All calls',fn:async()=>{
   const {data,error}=await sb.from('call_logs').select('*,clients(business_name)').order('created_at',{ascending:false}).limit(100);if(error)throw error;
   return `<h1>All calls</h1><p class="sub">Latest 100 calls across all businesses. Click a row for the transcript.</p>`+callsTable(data,true)}}
