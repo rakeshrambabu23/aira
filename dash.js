@@ -9,14 +9,14 @@ const tag=s=>`<span class="tag ${esc(s)}">${esc(s)}</span>`;
 function toast(t,bad){const e=document.createElement('div');e.className='toast'+(bad?' bad':'');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}
 function modal(h){let d=$('#dlg');if(!d){d=document.createElement('dialog');d.id='dlg';document.body.appendChild(d)}d.innerHTML=h+'<button class="btn dark" onclick="this.closest(\'dialog\').close()">Close</button>';d.showModal()}
 let CALLS=[];
-function callsTable(rows,biz){CALLS=rows;if(!rows.length)return '<div class="box empty">No calls yet.</div>';
- return `<div class="box"><table><thead><tr><th>When</th>${biz?'<th>Business</th>':''}<th>Caller</th><th>Status</th><th>Length</th><th>Summary</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="clk" data-call="${i}"><td>${fmt(r.created_at)}</td>${biz?`<td>${esc(r.clients?.business_name)}</td>`:''}<td>${esc(r.caller_number||'-')}</td><td>${tag(r.call_status||'-')}</td><td>${dur(r.duration_sec)}</td><td>${esc((r.summary||'').slice(0,70))}</td></tr>`).join('')}</tbody></table></div>`}
+function callsTable(rows,biz){CALLS=rows;if(!rows.length)return '<div class="box empty"><b>No calls yet</b>Calls will appear here with a transcript and a short summary.</div>';
+ return `<div class="box"><table><thead><tr><th>When</th>${biz?'<th>Business</th>':''}<th>Caller</th><th>Status</th><th>Length</th><th>Summary</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="clk" data-call="${i}"><td class="nw">${fmt(r.created_at)}</td>${biz?`<td>${esc(r.clients?.business_name)}</td>`:''}<td>${esc(r.caller_number||'-')}</td><td>${tag(r.call_status||'-')}</td><td class="nw">${dur(r.duration_sec)}</td><td>${esc((r.summary||'').slice(0,70))}</td></tr>`).join('')}</tbody></table></div>`}
 document.addEventListener('click',e=>{const r=e.target.closest('[data-call]');if(!r)return;const c=CALLS[r.dataset.call];
  modal(`<h2>Call details</h2><p class="sub">${fmt(c.created_at)} · ${esc(c.caller_number||'unknown')} · ${dur(c.duration_sec)}${c.is_demo?' · demo':''}</p><h3>Summary</h3><p>${esc(c.summary||'No summary')}</p><h3>Transcript</h3><pre>${esc(c.transcript||'No transcript')}</pre>`)});
 let refresh=()=>{};
 async function start({role,PAGES}){
- if(!sb){document.body.innerHTML='<p style="padding:40px">Supabase is not connected. Add your keys in auth/config.js.</p>';return}
- const bounce=()=>location.replace('../auth/login.html#'+(role==='admin'?'admin':'login'));
+ if(!sb){document.body.innerHTML='<p style="padding:40px">Supabase is not connected. Add your keys in config.js.</p>';return}
+ const bounce=()=>location.replace('login.html#'+(role==='admin'?'admin':'login'));
  const {data:{session}}=await sb.auth.getSession();if(!session)return bounce();
  if(role==='admin'){const {data:p}=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(!p||p.role!=='admin'){await sb.auth.signOut();return bounce()}}
  else{const {data:c}=await sb.from('clients').select('*').maybeSingle();if(!c||c.status!=='approved'){await sb.auth.signOut();return bounce()}window.ME=c}
