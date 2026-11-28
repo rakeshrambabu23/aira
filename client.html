@@ -2,20 +2,22 @@
 <title>Dashboard – Aria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="dash.css"></head><body>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/dash.css"></head><body>
 <div class="app"><aside class="side"><a class="logo" href="index.html"><i class="orb"><b></b><b></b><b></b></i>Aria</a>
 <div class="role">Client</div><nav id="nav"></nav><div class="me"><span id="who"></span><br><button class="lo" id="out">Log out</button></div></aside>
-<main class="main" id="main"><p class="sub">Loading…</p></main></div>
+<main class="main" id="main"><div class="sk t"></div><div class="sk"></div><div class="sk"></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script><script src="dash.js"></script>
 <script>
 const PAGES={
  overview:{label:'Overview',fn:async()=>{
   const {data:calls,error}=await sb.from('call_logs').select('call_status,duration_sec');if(error)throw error;
-  const {data:s}=await sb.from('receptionist_settings').select('is_active').maybeSingle();
+  const {data:s}=await sb.from('receptionist_settings').select('is_active,hours,faqs').maybeSingle();
   const a=calls.filter(c=>c.call_status==='answered'),m=calls.filter(c=>c.call_status==='missed'),avg=a.length?Math.round(a.reduce((t,c)=>t+(c.duration_sec||0),0)/a.length):0;
+  const T=[[s&&s.hours,'Add your opening hours'],[s&&(s.faqs||[]).length,'Add a few FAQs'],[s&&s.is_active,'Switch the receptionist on'],[ME.receptionist_phone,'Get your receptionist number (our team assigns it)']],left=T.filter(t=>!t[0]).length;
   return `<h1>Hello, ${esc(ME.business_name)}</h1><p class="sub">Here is how your receptionist is doing.</p>
   <div class="cards">${stat(calls.length,'Total calls')}${stat(a.length,'Answered')}${stat(m.length,'Missed')}${stat(dur(avg),'Average call length')}</div>
+  ${left?`<div class="box"><h3>Finish setting up</h3><ul class="todo">${T.map(t=>`<li class="${t[0]?'done':''}">${t[1]}</li>`).join('')}</ul><a class="btn dark" href="#receptionist">Open receptionist settings</a></div>`:''}
   <div class="box"><h3>Receptionist</h3><p>${s&&s.is_active?'<span class="tag approved">active</span>':'<span class="tag pending">inactive</span>'}</p>
   <p class="sub" style="margin:10px 0 0">${ME.receptionist_phone?'Your receptionist number: <b>'+esc(ME.receptionist_phone)+'</b>':'Your phone number will be assigned by our team. Live calls start after that.'}</p></div>`}},
  receptionist:{label:'Receptionist',fn:async()=>{
@@ -31,10 +33,10 @@ const PAGES={
   <label>FAQs<textarea name="faqs" placeholder="Do you have parking? | Yes, free parking behind the building.">${esc(faq)}</textarea><span class="hint">One per line: question | answer</span></label>
   <label class="chk"><input type="checkbox" name="is_active" ${S.is_active?'checked':''}> Receptionist active</label>
   <button class="btn dark" type="submit" style="justify-self:start">Save changes</button></form>`},
-  after:()=>{$('#rf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+  after:()=>{$('#rf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),bt=e.target.querySelector('[type=submit]');bt.disabled=true;
    const faqs=(f.get('faqs')||'').split('\n').map(l=>l.split('|')).filter(p=>p.length>1&&p[0].trim()).map(p=>({q:p[0].trim(),a:p.slice(1).join('|').trim()}));
    const {error}=await sb.from('receptionist_settings').upsert({client_id:ME.id,receptionist_name:f.get('receptionist_name'),language:f.get('language'),welcome_message:f.get('welcome_message'),hours:f.get('hours'),business_info:f.get('business_info'),faqs,is_active:f.has('is_active')},{onConflict:'client_id'});
-   error?toast(error.message,true):toast('Saved')}}},
+   bt.disabled=false;error?toast(error.message,true):toast('Saved')}}},
  calls:{label:'Call history',fn:async()=>{
   const {data,error}=await sb.from('call_logs').select('*').order('created_at',{ascending:false}).limit(100);if(error)throw error;
   return `<h1>Call history</h1><p class="sub">Click a call to read the transcript and summary.</p>`+callsTable(data,false)}},
@@ -44,8 +46,9 @@ const PAGES={
   <label>Description<textarea name="description">${esc(ME.description||'')}</textarea></label>
   <button class="btn dark" type="submit" style="justify-self:start">Update</button></form>`,
   after:()=>{$('#pf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+   const bt=e.target.querySelector('[type=submit]');bt.disabled=true;
    const {error}=await sb.rpc('client_update_profile',{p_phone:f.get('phone'),p_description:f.get('description')});
-   if(error)return toast(error.message,true);ME.phone=f.get('phone');ME.description=f.get('description');toast('Updated')}}}
+   bt.disabled=false;if(error)return toast(error.message,true);ME.phone=f.get('phone');ME.description=f.get('description');toast('Updated')}}}
 };
 start({role:'client',PAGES});
 </script></body></html>
